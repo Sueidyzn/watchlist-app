@@ -1,0 +1,44 @@
+<script setup lang="ts">
+import { computed } from 'vue';
+import CardFilm from './CardFilm.vue';
+import type { Movie } from '../types/movie.ts';
+const props = withDefaults(
+    defineProps<{
+        title: string;
+        movies: Movie[];
+        limit?: number;
+    }>(),
+    {
+        limit: Infinity
+    });
+
+    const list = computed(()=>{
+
+        return props.movies?.slice(0, props.limit) ?? [];
+
+    });
+</script>
+
+<template>
+    <section class="section-card">
+        <CardFilm
+        v-for="movie in list"
+        :key="movie.id"
+        :movie="movie"
+        />
+    </section>
+</template>
+
+<style scoped>
+.section-card {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    justify-items: center;
+    width: 95%;
+    margin: 0 auto;
+    place-items: center;
+    padding-block: 1rem;
+    margin-top: 3.5rem;
+    gap: clamp(.1rem, 3rem, .7rem);
+}
+</style>
