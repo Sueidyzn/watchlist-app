@@ -24,15 +24,14 @@ const router = createRouter({
     routes
 })
 
-router.beforeEach((to, from, next) => {
+router.beforeEach((to) => {
     // Pega o token salvo no navegador
     const token = useUserStore();
     const userLogged = !!token.user;
 
     // Rotas privadas
     if (to.meta.requiresAuth && !userLogged) {
-        next("/Login");
-        return;
+        return "/Login";
     } else if (
         userLogged && 
         (
@@ -40,11 +39,10 @@ router.beforeEach((to, from, next) => {
             to.path == "/Register"
         )
     ) {
-        next("/");
-        return;
+        return "/";
     }
 
-    next();
+    return true;
 });
 
 export default router;
