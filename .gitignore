@@ -1,0 +1,28 @@
+# Dependências e compilação
+**/node_modules/
+**/dist/
+
+# Arquivos locais de ambiente
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Exemplos podem ser versionados
+!.env.example
+!**/.env.example
+
+# Logs
+*.log
+
+# Terraform: dados locais e potencialmente sensíveis
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+terraform.tfvars
+terraform.tfvars.json
+*.auto.tfvars
+*.auto.tfvars.json
+crash.log
+crash.*.log

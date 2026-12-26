@@ -1,0 +1,23 @@
+# Git e automações
+.git
+.github
+
+# Dependências e builds locais
+**/node_modules
+**/dist
+
+# Ambientes e segredos locais
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Logs e editor
+**/*.log
+**/.vscode
+
+# Infraestrutura não é necessária nas imagens
+infrastructure
+
+# Documentação
+README.md
